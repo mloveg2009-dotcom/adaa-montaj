@@ -59,6 +59,7 @@ function toast(message,type='') { const el=document.createElement('div');el.clas
 const apiCache=new Map();
 const apiInflight=new Map();
 async function api(path,options={}) {
+  if(path==='/api/logout') return {ok:true};
   const isGet=!options.method||options.method==='GET';
   const cached=apiCache.get(path);
   if(isGet&&cached&&Date.now()-cached.time<4000)return cached.data;
