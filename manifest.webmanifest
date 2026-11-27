@@ -7,7 +7,10 @@
   "scope": "./",
   "lang": "ar",
   "dir": "rtl",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
   "display": "standalone",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false,
   "background_color": "#f7fbfb",
   "theme_color": "#0b5f73",
   "icons": [
