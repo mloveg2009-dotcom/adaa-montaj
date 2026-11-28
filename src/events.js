@@ -144,8 +144,8 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('click',async e=>{
   const el=e.target.closest('[data-action]');if(!el)return;const action=el.dataset.action;
-  if(action==='open-production-group'){productionGroupModal();await renderPage();return;}
-  if(action==='add-production-videos'){productionGroupModal(el.dataset.id);await renderPage();return;}
+  if(action==='open-production-group'){productionGroupModal();return;}
+  if(action==='add-production-videos'){productionGroupModal(el.dataset.id);return;}
   if(action==='save-production'){const form=document.getElementById('production-form');if(!form?.reportValidity())return;const fd=new FormData(form),btn=el;btn.disabled=true;try{if(el.dataset.id)await productionApi(`/api/production/groups/${el.dataset.id}/videos`,{method:'POST',body:JSON.stringify({videoCount:Number(fd.get('videoCount'))})});else await productionApi('/api/production/groups',{method:'POST',body:JSON.stringify({name:String(fd.get('name')||'').trim(),videoCount:Number(fd.get('videoCount'))})});state.modal='';toast(el.dataset.id?'تمت إضافة الفيديوهات.':'تم إنشاء مجموعة الإنتاج.');await renderPage();}catch(error){document.getElementById('form-error').innerHTML=`<div class=\"flash error\">${esc(error.message)}</div>`;}finally{btn.disabled=false;}return;}
 });
 document.addEventListener('change',async e=>{
