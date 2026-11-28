@@ -142,6 +142,14 @@ document.addEventListener('change',e=>{
     updateEvaluationSelection();
   }else if(e.target.matches?.('[data-evaluation-select]'))updateEvaluationSelection();
 });
+document.addEventListener('click',async e=>{
+  const el=e.target.closest('[data-action]');if(!el)return;const action=el.dataset.action;
+  if(action==='open-production-group'){productionGroupModal();await renderPage();return;}
+  if(action==='add-production-videos'){productionGroupModal(el.dataset.id);await renderPage();return;}
+  if(action==='save-production'){const form=document.getElementById('production-form');if(!form?.reportValidity())return;const fd=new FormData(form),btn=el;btn.disabled=true;try{if(el.dataset.id)await productionApi(`/api/production/groups/${el.dataset.id}/videos`,{method:'POST',body:JSON.stringify({videoCount:Number(fd.get('videoCount'))})});else await productionApi('/api/production/groups',{method:'POST',body:JSON.stringify({name:String(fd.get('name')||'').trim(),videoCount:Number(fd.get('videoCount'))})});state.modal='';toast(el.dataset.id?'تمت إضافة الفيديوهات.':'تم إنشاء مجموعة الإنتاج.');await renderPage();}catch(error){document.getElementById('form-error').innerHTML=`<div class=\"flash error\">${esc(error.message)}</div>`;}finally{btn.disabled=false;}return;}
+});
+document.addEventListener('change',async e=>{
+  if(!e.target.matches?.('[data-action=\"production-status\"],[data-action=\"production-upload\"]'))return;const row=e.target.closest('tr'),status=row.querySelector('[data-action=\"production-status\"]').value,upload=row.querySelector('[data-action=\"production-upload\"]');if(e.target.dataset.action==='production-status'){upload.disabled=status!=='edited';if(status!=='edited')upload.value='false';}try{await productionApi(`/api/production/videos/${e.target.dataset.id}`,{method:'PUT',body:JSON.stringify({status,uploaded:upload.value==='true'})});toast('تم حفظ حالة الفيديو.');}catch(error){toast(error.message,'error');await renderPage();}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const modal=document.querySelector('.modal-backdrop');if(modal){modal.remove();state.modal='';}else if(state.mobileOpen){state.mobileOpen=false;document.getElementById('sidebar')?.classList.remove('open');}}});
 setInterval(async()=>{
   if(!state.user||document.hidden)return;

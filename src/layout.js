@@ -1,5 +1,6 @@
 function navItems() { return [
   {key:'dashboard',label:'لوحة التحكم',icon:'grid'},
+  {key:'production',label:'الإنتاج',icon:'film'},
   {key:'teachers',label:'ملفات المحررين',icon:'people'},
   {key:'evaluations',label:'التقييمات اليومية',icon:'clipboard'},
   {key:'warnings',label:'سجل الإنذارات',icon:'bell',count:state.dashboard?.warningCount||0},
@@ -66,6 +67,7 @@ async function renderPage() {
   state.modal='';
   let content='';
   if(state.page==='dashboard')content=await dashboardPage();
+  else if(state.page==='production'){await loadProduction();content=productionPage();}
   else if(state.page==='teachers')content=await teachersPage();
   else if(state.page==='profile')content=await profilePage();
   else if(state.page==='evaluations')content=await evaluationsPage();
