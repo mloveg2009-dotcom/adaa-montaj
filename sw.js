@@ -1,4 +1,4 @@
-const STATIC_CACHE = 'adaa-montaj-static-v5';
+const STATIC_CACHE = 'adaa-montaj-static-v6';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './src/styles.css', './src/pwa.js'];
 
 self.addEventListener('install', event => {
