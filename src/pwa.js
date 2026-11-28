@@ -2,7 +2,7 @@
 function registerAppServiceWorker() {
   if (!('serviceWorker' in navigator)) return;
   const base = new URL('./', document.baseURI);
-  navigator.serviceWorker.register(new URL('sw.js', base).href, { scope: base.pathname }).catch(() => {});
+  navigator.serviceWorker.register(new URL('sw.js?v=4', base).href, { scope: base.pathname }).catch(() => {});
 }
 
 let installPromptEvent = null;
