@@ -144,10 +144,18 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('click',async e=>{
   const el=e.target.closest('[data-action]');if(!el)return;const action=el.dataset.action;
-  if(['open-production-category','open-production-group','add-production-videos'].includes(action))e.preventDefault();
+  if(['open-production-category','open-production-group','add-production-videos','delete-production-category'].includes(action))e.preventDefault();
   if(action==='open-production-category'){productionCategoryModal();return;}
   if(action==='open-production-group'){productionGroupModal(el.dataset.categoryId||'');return;}
   if(action==='add-production-videos'){productionAddVideosModal(el.dataset.id);return;}
+  if(action==='delete-production-category'){
+    const name=el.dataset.name||'هذه الفئة';
+    if(!window.confirm(`هل تريد حذف الفئة «${name}»؟\n\nلن يتم حذف مجموعات الإنتاج تلقائيًا، ولن يمكن حذف الفئة إذا كانت تحتوي على مجموعات.`))return;
+    el.disabled=true;
+    try{await productionApi(`/api/production/categories/${el.dataset.id}`,{method:'DELETE'});toast('تم حذف الفئة.');await renderPage();}
+    catch(error){toast(error.message,'error');el.disabled=false;}
+    return;
+  }
   if(action==='save-production-category'){const form=document.getElementById('production-category-form');if(!form?.reportValidity())return;const fd=new FormData(form);el.disabled=true;try{await productionApi('/api/production/categories',{method:'POST',body:JSON.stringify({name:String(fd.get('name')||'').trim()})});document.querySelector('.modal-backdrop')?.remove();toast('تم إنشاء الفئة.');await renderPage();}catch(error){document.getElementById('form-error').innerHTML=`<div class=\"flash error\">${esc(error.message)}</div>`;}finally{el.disabled=false;}return;}
   if(action==='save-production'){const form=document.getElementById('production-form');if(!form?.reportValidity())return;const fd=new FormData(form),btn=el;btn.disabled=true;try{if(el.dataset.id)await productionApi(`/api/production/groups/${el.dataset.id}/videos`,{method:'POST',body:JSON.stringify({videoCount:Number(fd.get('videoCount'))})});else await productionApi('/api/production/groups',{method:'POST',body:JSON.stringify({name:String(fd.get('name')||'').trim(),categoryId:fd.get('categoryId'),videoCount:Number(fd.get('videoCount'))})});document.querySelector('.modal-backdrop')?.remove();toast(el.dataset.id?'تمت إضافة الفيديوهات.':'تم إنشاء مجموعة الإنتاج.');await renderPage();}catch(error){document.getElementById('form-error').innerHTML=`<div class=\"flash error\">${esc(error.message)}</div>`;}finally{btn.disabled=false;}return;}
 });
