@@ -2,14 +2,14 @@
 function registerAppServiceWorker() {
   if (!('serviceWorker' in navigator)) return;
   const base = new URL('./', document.baseURI);
-  navigator.serviceWorker.register(new URL('sw.js?v=7', base).href, { scope: base.pathname }).then(registration => {
+  navigator.serviceWorker.register(new URL('sw.js?v=6', base).href, { scope: base.pathname }).then(registration => {
     registration.update().catch(() => {});
   }).catch(() => {});
 }
 
 let installPromptEvent = null;
 let installedDuringSession = false;
-const installedFlag = 'adaa_nadhafa_pwa_installed';
+const installedFlag = 'montage_pwa_installed';
 
 registerAppServiceWorker();
 
