@@ -144,7 +144,7 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('click',async e=>{
   const el=e.target.closest('[data-action]');if(!el)return;const action=el.dataset.action;
-  if(['open-production-category','open-production-group','add-production-videos','delete-production-category'].includes(action))e.preventDefault();
+  if(['open-production-category','open-production-group','add-production-videos','delete-production-category','delete-production-group'].includes(action))e.preventDefault();
   if(action==='open-production-category'){productionCategoryModal();return;}
   if(action==='open-production-group'){productionGroupModal(el.dataset.categoryId||'');return;}
   if(action==='add-production-videos'){productionAddVideosModal(el.dataset.id);return;}
@@ -153,6 +153,14 @@ document.addEventListener('click',async e=>{
     if(!window.confirm(`هل تريد حذف الفئة «${name}»؟\n\nلن يتم حذف مجموعات الإنتاج تلقائيًا، ولن يمكن حذف الفئة إذا كانت تحتوي على مجموعات.`))return;
     el.disabled=true;
     try{await productionApi(`/api/production/categories/${el.dataset.id}`,{method:'DELETE'});toast('تم حذف الفئة.');await renderPage();}
+    catch(error){toast(error.message,'error');el.disabled=false;}
+    return;
+  }
+  if(action==='delete-production-group'){
+    const name=el.dataset.name||'هذه المجموعة';
+    if(!window.confirm(`هل تريد حذف المجموعة «${name}»؟\n\nسيتم حذف جميع فيديوهات هذه المجموعة أيضًا، ولا يمكن التراجع عن العملية.`))return;
+    el.disabled=true;
+    try{await productionApi(`/api/production/groups/${el.dataset.id}`,{method:'DELETE'});toast('تم حذف المجموعة وفيديوهاتها.');await renderPage();}
     catch(error){toast(error.message,'error');el.disabled=false;}
     return;
   }
