@@ -2,7 +2,7 @@
 function registerAppServiceWorker() {
   if (!('serviceWorker' in navigator)) return;
   const base = new URL('./', document.baseURI);
-  navigator.serviceWorker.register(new URL('sw.js?v=5', base).href, { scope: base.pathname }).then(registration => {
+  navigator.serviceWorker.register(new URL('sw.js?v=6', base).href, { scope: base.pathname }).then(registration => {
     registration.update().catch(() => {});
   }).catch(() => {});
 }
@@ -51,7 +51,9 @@ async function syncInstallButton() {
     button.hidden = false;
     return;
   }
-  button.hidden = await isPwaInstalled();
+  // لا نعتمد على علامة محلية قديمة؛ أظهر الزر ما دام الموقع ليس تطبيقًا مستقلًا.
+  // عند غياب نافذة التثبيت، ينقر المستخدم الزر لعرض خطوات التثبيت اليدوية.
+  button.hidden = isStandaloneApp();
 }
 
 function hideInstallButton() {
